@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halfway — Encontre o ponto exato entre talento e oportunidade</title>
+  <meta name="description" content="Halfway — Busca direta, filtros transparentes e gestão de vagas empresariais em HTML, CSS e JavaScript puro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       1. Tela de Carregamento Inicial
+       ===================================================================== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Conectando ao backend...</p>
+  </div>
+
+  <!-- =====================================================================
+       2. Tela de Login / Cadastro Empresarial
+       ===================================================================== -->
+  <section id="auth-screen" class="auth-layout hidden" aria-label="Acesso Empresarial">
+    <!-- Painel esquerdo (marca) -->
+    <aside class="auth-brand">
+      <div class="logo-btn logo-light" aria-label="Halfway">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 14 L20 24 L6 34 Z" fill="#FAF8F4" />
+          <path d="M42 14 L28 24 L42 34 Z" fill="#FAF8F4" />
+          <circle cx="24" cy="24" r="7" fill="#FAF8F4" />
+          <circle cx="24" cy="24" r="3.5" fill="#13293D" />
+        </svg>
+        <span class="logo-text">Halfway</span>
+      </div>
+
+      <div class="auth-hero">
+        <h1>O ponto exato entre talento e oportunidade.</h1>
+        <p>
+          Publique vagas, gerencie oportunidades da sua empresa e conte com o Assistente Virtual para agilizar seu cadastro.
+        </p>
+        <ul class="auth-features">
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            Publique e edite vagas com transparência salarial
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            Cadastro empresarial guiado pelo Assistente Virtual
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            Integração direta com o banco de dados PI Vagas
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-footer">© 2026 Halfway · Portal de Vagas Empresarial.</p>
+    </aside>
+
+    <!-- Painel direito (formulários) -->
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="mode-tabs" role="tablist">
+          <button type="button" id="tab-login" class="mode-tab active" role="tab" aria-selected="true">
+            Entrar
+          </button>
+          <button type="button" id="tab-register" class="mode-tab" role="tab" aria-selected="false">
+            Cadastrar Empresa
+          </button>
+        </div>
+
+        <div class="auth-heading">
+          <h2 id="auth-title">Acesso Empresarial</h2>
+          <p id="auth-subtitle">Entre com as credenciais da sua empresa para gerenciar vagas.</p>
+        </div>
+
+        <div id="auth-backend-alert" class="alert alert-warning hidden" role="alert">
+          <span aria-hidden="true">⚠️</span>
+          <div>
+            <div class="alert-title">Backend PHP indisponível</div>
+            <div id="auth-backend-alert-msg"></div>
+          </div>
+        </div>
+
+        <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
+        <div id="auth-success" class="alert alert-success hidden" role="status"></div>
+
+        <!-- Formulário de Login -->
+        <form id="form-login" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">E-mail Corporativo</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input
+                type="email"
+                id="login-email"
+                class="form-control bg-ivory has-icon"
+                placeholder="contato@empresa.com.br"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-senha">Senha</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input
+                type="password"
+                id="login-senha"
+                class="form-control bg-ivory has-icon has-action"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="input-action" data-toggle-pwd="login-senha" aria-label="Mostrar ou ocultar senha">
+                👁
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="btn btn-primary btn-lg btn-full">
+            Entrar no Sistema →
+          </button>
+
+          <p class="auth-switch">
+            Ainda não tem cadastro?
+            <button type="button" id="link-to-register">Cadastrar Empresa</button>
+          </p>
+        </form>
+
+        <!-- Formulário de Cadastro -->
+        <form id="form-register" class="auth-form hidden" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-razao">Razão Social <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🏢</span>
+              <input
+                type="text"
+                id="reg-razao"
+                class="form-control bg-ivory has-icon"
+                placeholder="Ex: Tech Solutions Ltda"
+                maxlength="150"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-cnpj">CNPJ <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">📄</span>
+              <input
+                type="text"
+                id="reg-cnpj"
+                class="form-control bg-ivory has-icon"
+                placeholder="00.000.000/0001-00"
+                maxlength="18"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">E-mail Corporativo <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input
+                type="email"
+                id="reg-email"
+                class="form-control bg-ivory has-icon"
+                placeholder="contato@empresa.com.br"
+                maxlength="120"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-telefone">Telefone</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">📞</span>
+              <input
+                type="text"
+                id="reg-telefone"
+                class="form-control bg-ivory has-icon"
+                placeholder="(81) 99999-9999"
+                maxlength="20"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-senha">Senha de Acesso <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input
+                type="password"
+                id="reg-senha"
+                class="form-control bg-ivory has-icon has-action"
+                placeholder="Mínimo 6 caracteres"
+                required
+              />
+              <button type="button" class="input-action" data-toggle-pwd="reg-senha" aria-label="Mostrar ou ocultar senha">
+                👁
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-register-submit" class="btn btn-primary btn-lg btn-full">
+            Cadastrar Empresa →
+          </button>
+
+          <p class="auth-switch">
+            Já possui cadastro?
+            <button type="button" id="link-to-login">Fazer Login</button>
+          </p>
+        </form>
+
+        <!-- Acesso rápido ao Modo Demonstração quando o PHP não está rodando -->
+        <div id="demo-entry-box" class="demo-box hidden">
+          <p><strong>Sem servidor PHP ativo?</strong> Teste a interface completa com dados locais.</p>
+          <button type="button" id="btn-enter-demo" class="btn btn-outline btn-sm">
+            Entrar em Modo Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. Aplicação Autenticada (Navbar + Páginas)
+       ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="nav-tier1">
+          <button type="button" class="logo-btn" data-nav="visualizar-vagas" aria-label="Halfway — Início">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 14 L20 24 L6 34 Z" fill="#13293D" />
+              <path d="M42 14 L28 24 L42 34 Z" fill="#13293D" />
+              <circle cx="24" cy="24" r="7" fill="#13293D" />
+              <circle cx="24" cy="24" r="3.5" fill="#F5F0E6" />
+            </svg>
+            <span class="logo-text">Halfway</span>
+          </button>
+
+          <nav class="nav-links" aria-label="Navegação principal">
+            <button type="button" class="nav-link" data-nav="visualizar-vagas">Lista de Vagas</button>
+            <button type="button" class="nav-link" data-nav="quem-somos">Quem nós somos?</button>
+            <button type="button" class="nav-link" data-nav="configuracoes">Configurações</button>
+          </nav>
+
+          <div class="nav-right">
+            <span id="demo-badge-nav" class="demo-pill hidden">Modo Demo</span>
+
+            <div class="avatar-menu">
+              <button type="button" id="avatar-trigger" class="avatar-trigger" aria-haspopup="true" aria-expanded="false">
+                <span id="nav-avatar-initials" class="avatar-circle">EM</span>
+                <span id="nav-avatar-name" class="avatar-name">Empresa</span>
+                <span aria-hidden="true" style="font-size: 0.7rem; color: var(--text-muted);">▾</span>
+              </button>
+
+              <div id="avatar-dropdown" class="dropdown-panel hidden" role="menu">
+                <div class="dropdown-header">
+                  <strong id="dropdown-company-name">Empresa</strong>
+                  <span id="dropdown-company-email"></span>
+                </div>
+                <button type="button" class="dropdown-item" data-nav="sua-empresa" role="menuitem">Empresas</button>
+                <button type="button" class="dropdown-item" data-nav="configuracoes" role="menuitem">Configurações</button>
+                <button type="button" class="dropdown-item" data-nav="quem-somos" role="menuitem">Quem nós somos?</button>
+                <button type="button" class="dropdown-item danger" id="btn-logout-dropdown" role="menuitem">Sair da conta</button>
+              </div>
+            </div>
+
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir menu">
+              ☰
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-navegação desktop -->
+      <div class="nav-tier2">
+        <div class="nav-container subnav-row">
+          <button type="button" class="subnav-tab" data-nav="visualizar-vagas">Visualizar Vagas</button>
+          <button type="button" class="subnav-tab" data-nav="criar-vaga">Criar Nova Vaga</button>
+          <button type="button" class="subnav-tab" data-nav="sua-empresa">Empresas</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra rápida mobile -->
+    <nav class="mobile-bottom-bar" aria-label="Atalhos mobile">
+      <button type="button" class="mobile-bottom-btn" data-nav="visualizar-vagas">Vagas</button>
+      <button type="button" class="mobile-bottom-btn" data-nav="criar-vaga">Criar</button>
+      <button type="button" class="mobile-bottom-btn" data-nav="sua-empresa">Empresas</button>
+    </nav>
+
+    <!-- Drawer mobile -->
+    <div id="mobile-drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="mobile-drawer" class="drawer-panel hidden" aria-label="Menu mobile">
+      <div class="drawer-header">
+        <span class="logo-text">Halfway</span>
+        <button type="button" id="mobile-drawer-close" class="modal-close" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="drawer-section">
+        <span class="drawer-label">Navegação</span>
+        <button type="button" class="dropdown-item" data-nav="visualizar-vagas">Lista de Vagas</button>
+        <button type="button" class="dropdown-item" data-nav="criar-vaga">Criar Nova Vaga</button>
+        <button type="button" class="dropdown-item" data-nav="sua-empresa">Empresas</button>
+        <button type="button" class="dropdown-item" data-nav="quem-somos">Quem nós somos?</button>
+        <button type="button" class="dropdown-item" data-nav="configuracoes">Configurações</button>
+      </div>
+      <div class="drawer-section">
+        <span class="drawer-label">Conta</span>
+        <strong id="drawer-company-name" style="font-size: 0.9rem; color: var(--navy);">Empresa</strong>
+        <span id="drawer-company-email" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;"></span>
+        <button type="button" class="dropdown-item danger" id="btn-logout-drawer">Sair da conta</button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         Páginas Internas
+         =================================================================== -->
+    <main id="app-main">
+      <!-- VIEW: Visualizar Vagas -->
+      <section id="view-visualizar-vagas" class="page-container anim-view">
+        <div class="page-header">
+          <div>
+            <h1>Vagas de Emprego</h1>
+            <p>Publique, edite, encerre ou exclua as oportunidades da sua empresa.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" id="btn-refresh-vagas" class="btn btn-outline">↻ Atualizar</button>
+            <button type="button" class="btn btn-primary" data-nav="criar-vaga">+ Criar Nova Vaga</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="card card-hover">
+            <div class="metric-card-top">✓ Vagas Abertas</div>
+            <p id="metric-abertas" class="metric-value tabular-nums">0</p>
+          </div>
+          <div class="card card-hover">
+            <div class="metric-card-top">▣ Vagas Encerradas</div>
+            <p id="metric-encerradas" class="metric-value tabular-nums">0</p>
+          </div>
+          <div class="card card-hover">
+            <div class="metric-card-top">💼 Total de Vagas</div>
+            <p id="metric-total" class="metric-value tabular-nums">0</p>
+          </div>
+        </div>
+
+        <div class="card filters-bar">
+          <div class="input-wrap filters-search">
+            <span class="input-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="filter-busca"
+              class="form-control has-icon"
+              placeholder="Buscar por título ou descrição..."
+            />
+          </div>
+          <select id="filter-modelo" class="form-control filters-select" aria-label="Filtrar por modelo">
+            <option value="Todos">Todos os modelos</option>
+            <option value="Presencial">Presencial</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Remoto">Remoto</option>
+          </select>
+          <select id="filter-status" class="form-control filters-select" aria-label="Filtrar por status">
+            <option value="Todos">Todos os status</option>
+            <option value="Aberta">Aberta</option>
+            <option value="Encerrada">Encerrada</option>
+          </select>
+        </div>
+
+        <div id="vagas-list" class="vagas-list"></div>
+      </section>
+
+      <!-- VIEW: Criar Nova Vaga -->
+      <section id="view-criar-vaga" class="page-container page-container-md anim-view hidden">
+        <div class="page-header">
+          <div>
+            <h1>Criar Nova Vaga</h1>
+            <p>Preencha os campos da tabela de vagas para publicar uma nova oportunidade no backend.</p>
+          </div>
+        </div>
+
+        <form id="form-criar-vaga" class="card auth-form" novalidate>
+          <div id="criar-vaga-error" class="alert alert-error hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="nova-titulo">Título da Vaga <span class="req">*</span></label>
+            <input
+              type="text"
+              id="nova-titulo"
+              class="form-control"
+              placeholder="Ex: Desenvolvedor Web Júnior"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Modelo de Trabalho <span class="req">*</span></span>
+            <div class="pill-group" id="nova-modelo-group" role="radiogroup" aria-label="Modelo de Trabalho">
+              <button type="button" class="pill-option active" data-modelo="Presencial">Presencial</button>
+              <button type="button" class="pill-option" data-modelo="Híbrido">Híbrido</button>
+              <button type="button" class="pill-option" data-modelo="Remoto">Remoto</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="nova-salario">Salário (R$) <span class="opt">(opcional)</span></label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                id="nova-salario"
+                class="form-control"
+                placeholder="Ex: 3500.00"
+              />
+              <span class="form-hint">Deixe vazio para exibir "A combinar".</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nova-status">Status <span class="req">*</span></label>
+              <select id="nova-status" class="form-control">
+                <option value="Aberta">Aberta</option>
+                <option value="Encerrada">Encerrada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="nova-descricao">Requisitos / Descrição da Vaga</label>
+            <textarea
+              id="nova-descricao"
+              class="form-control"
+              rows="4"
+              placeholder="Ex: Conhecimentos em HTML, CSS, PHP e MySQL."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-nav="visualizar-vagas">Cancelar</button>
+            <button type="submit" id="btn-criar-vaga-submit" class="btn btn-primary btn-lg">Publicar Vaga</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW: Empresas -->
+      <section id="view-sua-empresa" class="page-container page-container-lg anim-view hidden">
+        <div class="page-header">
+          <div>
+            <h1>Empresas</h1>
+            <p>Dados da sessão ativa e gerenciamento de empresas cadastradas no backend.</p>
+          </div>
+          <button type="button" id="btn-refresh-empresas" class="btn btn-outline">↻ Atualizar</button>
+        </div>
+
+        <div class="company-banner">
+          <div id="banner-company-initials" class="company-initials">EM</div>
+          <div style="flex: 1; min-width: 200px;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+              <h2 id="banner-company-name" style="font-size: 1.2rem;">Empresa</h2>
+              <span class="badge badge-green">✓ Sessão Ativa</span>
+            </div>
+            <div id="banner-company-meta" class="company-meta"></div>
+          </div>
+        </div>
+
+        <div id="empresas-error-alert" class="alert alert-warning hidden" role="alert">
+          <span aria-hidden="true">⚠️</span>
+          <div>
+            <div class="alert-title">O endpoint <code>backend/empresas.php</code> retornou um erro no PHP</div>
+            <p style="font-size: 0.8rem; margin-bottom: 0.4rem;">
+              O arquivo <code>backend/empresas.php</code> possui <code>require __DIR__ . 'config/conexao.php';</code> sem a barra inicial <code>/</code>.
+            </p>
+            <div id="empresas-error-detail" style="font-family: monospace; font-size: 0.76rem; word-break: break-all;"></div>
+          </div>
+        </div>
+
+        <div id="empresas-table-card" class="card table-card">
+          <div class="table-card-header">
+            <span aria-hidden="true">🏢</span>
+            <h3 id="empresas-count-title">Empresas Cadastradas (0)</h3>
+          </div>
+          <div id="empresas-table-container"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: Quem Somos -->
+      <section id="view-quem-somos" class="anim-view hidden">
+        <div class="about-hero">
+          <div class="about-hero-inner">
+            <span class="badge badge-blue">Nossa Missão</span>
+            <h1>O recrutamento não precisa ser um buraco negro.</h1>
+            <p>
+              Halfway existe para eliminar formulários intermináveis e processos opacos. Conectamos empresas e talentos no ponto exato — com transparência salarial, busca sem atrito e conexão direta.
+            </p>
+          </div>
+        </div>
+
+        <div class="page-container page-container-lg">
+          <div class="pillars-grid">
+            <article class="card card-hover pillar-card">
+              <div class="pillar-icon" aria-hidden="true">💰</div>
+              <h3>Transparência Salarial</h3>
+              <p>Todas as vagas mostram a faixa salarial desde o primeiro momento. Sem surpresas, sem perda de tempo.</p>
+            </article>
+            <article class="card card-hover pillar-card">
+              <div class="pillar-icon" aria-hidden="true">🔍</div>
+              <h3>Busca Sem Atrito</h3>
+              <p>Filtros diretos, gestão simples e interface limpa. Encontre e publique a vaga certa em segundos.</p>
+            </article>
+            <article class="card card-hover pillar-card">
+              <div class="pillar-icon" aria-hidden="true">🤝</div>
+              <h3>Conexão Direta</h3>
+              <p>Sem intermediários nem caixa de entrada lotada. Empresa e candidato se encontram no meio do caminho.</p>
+            </article>
+          </div>
+
+          <div class="about-story">
+            <h2>O ponto de encontro</h2>
+            <p>
+              O nome <strong style="color: var(--navy);">Halfway</strong> vem de uma ideia simples: ninguém deve percorrer o caminho inteiro sozinho.
+              Empresas não precisam viajar até o outro lado do mundo para encontrar talento, e candidatos não precisam preencher vinte formulários para serem ouvidos.
+              Nosso emblema — dois chevrons que se encontram em um nó central — representa exatamente isso: o ponto exato onde talento e oportunidade se encontram.
+            </p>
+          </div>
+
+          <div class="about-cta">
+            <button type="button" id="btn-fale-conosco" class="btn btn-primary btn-lg">
+              Fale Conosco →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Configurações -->
+      <section id="view-configuracoes" class="page-container page-container-lg anim-view hidden">
+        <div class="page-header">
+          <div>
+            <h1>Configurações</h1>
+            <p>Informações da sessão autenticada e endereços do backend PHP e chatbot Python.</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <div class="settings-sidebar" role="tablist">
+            <button type="button" class="settings-tab active" data-settings-tab="sessao">
+              🏢 Dados da Sessão
+            </button>
+            <button type="button" class="settings-tab" data-settings-tab="conexao">
+              🖥 Conexão Backend
+            </button>
+          </div>
+
+          <div class="settings-content">
+            <!-- Aba Sessão -->
+            <div id="settings-panel-sessao" class="card anim-view">
+              <div class="form-grid-2" style="margin-bottom: 1.25rem;">
+                <div>
+                  <div class="readonly-field-label">Razão Social</div>
+                  <div id="cfg-razao" class="readonly-field-value">—</div>
+                </div>
+                <div>
+                  <div class="readonly-field-label">E-mail Corporativo</div>
+                  <div id="cfg-email" class="readonly-field-value">—</div>
+                </div>
+                <div>
+                  <div class="readonly-field-label">CNPJ</div>
+                  <div id="cfg-cnpj" class="readonly-field-value">—</div>
+                </div>
+                <div>
+                  <div class="readonly-field-label">Telefone</div>
+                  <div id="cfg-telefone" class="readonly-field-value">—</div>
+                </div>
+              </div>
+
+              <div class="info-box" style="margin-bottom: 1.25rem;">
+                Sessão mantida via cookie <code>PHPSESSID</code> do backend PHP (ou armazenamento local no Modo Demo).
+                Total de vagas carregadas nesta conta: <strong id="cfg-vagas-count" style="color: var(--navy);">0</strong>.
+              </div>
+
+              <div class="form-actions" style="justify-content: space-between; flex-wrap: wrap;">
+                <button type="button" id="btn-sync-session" class="btn btn-outline">↻ Sincronizar Sessão</button>
+                <button type="button" id="btn-logout-settings" class="btn btn-danger">Sair da Conta</button>
+              </div>
+            </div>
+
+            <!-- Aba Conexão -->
+            <div id="settings-panel-conexao" class="card anim-view hidden">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--taupe); margin-bottom: 1rem;">
+                <div>
+                  <h3 style="font-size: 1rem; color: var(--navy);">Backend PHP &amp; Chatbot Python</h3>
+                  <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+                    Configure as URLs dos servidores locais (XAMPP, <code>php -S</code> ou Flask).
+                  </p>
+                </div>
+                <span id="cfg-connection-badge" class="badge badge-green">Conectado</span>
+              </div>
+
+              <form id="form-endpoints" class="auth-form" style="margin-bottom: 1.25rem;">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="cfg-api-base">URL do Backend PHP</label>
+                    <input type="text" id="cfg-api-base" class="form-control" placeholder="http://localhost:8000" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfg-chatbot-base">URL do Chatbot Python</label>
+                    <input type="text" id="cfg-chatbot-base" class="form-control" placeholder="http://localhost:5000" />
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
+                  <button type="button" id="btn-reset-endpoints" class="btn btn-ghost btn-sm">Restaurar Padrão</button>
+                  <button type="submit" class="btn btn-outline btn-sm">Salvar URLs</button>
+                  <button type="button" id="btn-test-connection" class="btn btn-primary btn-sm">↻ Testar Conexão</button>
+                </div>
+              </form>
+
+              <div id="cfg-endpoints-list" class="endpoints-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       4. Modais (Editar Vaga, Excluir Vaga, Editar Empresa, Excluir Empresa)
+       ===================================================================== -->
+  <!-- Modal Editar Vaga -->
+  <div id="modal-edit-vaga" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-vaga-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-edit-vaga-title">Editar Vaga</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-edit-vaga" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-edit-vaga" class="auth-form" novalidate>
+          <input type="hidden" id="edit-vaga-id" />
+          <div class="form-group">
+            <label class="form-label" for="edit-vaga-titulo">Título da Vaga <span class="req">*</span></label>
+            <input type="text" id="edit-vaga-titulo" class="form-control" maxlength="120" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-vaga-modelo">Modelo de Trabalho <span class="req">*</span></label>
+              <select id="edit-vaga-modelo" class="form-control">
+                <option value="Presencial">Presencial</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Remoto">Remoto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-vaga-status">Status <span class="req">*</span></label>
+              <select id="edit-vaga-status" class="form-control">
+                <option value="Aberta">Aberta</option>
+                <option value="Encerrada">Encerrada</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-vaga-salario">Salário (R$) <span class="opt">(opcional)</span></label>
+            <input type="number" step="0.01" min="0" id="edit-vaga-salario" class="form-control" placeholder="Deixe vazio para A combinar" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-vaga-descricao">Requisitos / Descrição da Vaga</label>
+            <textarea id="edit-vaga-descricao" class="form-control" rows="4"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-edit-vaga">Cancelar</button>
+            <button type="submit" id="btn-save-edit-vaga" class="btn btn-primary">Atualizar Vaga</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Excluir Vaga -->
+  <div id="modal-delete-vaga" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-delete-vaga-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-delete-vaga-title">Excluir Vaga</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-delete-vaga" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Deseja realmente excluir a vaga <strong id="delete-vaga-name" style="color: var(--navy);"></strong>?
+          Esta ação não pode ser desfeita.
+        </p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-delete-vaga">Cancelar</button>
+          <button type="button" id="btn-confirm-delete-vaga" class="btn btn-danger">Confirmar Exclusão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editar Empresa -->
+  <div id="modal-edit-empresa" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-empresa-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-edit-empresa-title">Editar Empresa</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-edit-empresa" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-edit-empresa" class="auth-form" novalidate>
+          <input type="hidden" id="edit-emp-id" />
+          <div class="form-group">
+            <label class="form-label" for="edit-emp-razao">Razão Social <span class="req">*</span></label>
+            <input type="text" id="edit-emp-razao" class="form-control" maxlength="150" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-emp-cnpj">CNPJ <span class="req">*</span></label>
+            <input type="text" id="edit-emp-cnpj" class="form-control" maxlength="18" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-emp-email">E-mail <span class="req">*</span></label>
+            <input type="email" id="edit-emp-email" class="form-control" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-emp-telefone">Telefone</label>
+            <input type="text" id="edit-emp-telefone" class="form-control" maxlength="20" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-edit-empresa">Cancelar</button>
+            <button type="submit" id="btn-save-edit-empresa" class="btn btn-primary">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Excluir Empresa -->
+  <div id="modal-delete-empresa" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-delete-empresa-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-delete-empresa-title">Excluir Empresa</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-delete-empresa" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Deseja realmente excluir a empresa <strong id="delete-empresa-name" style="color: var(--navy);"></strong>?
+          Todas as vagas associadas também serão removidas.
+        </p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-delete-empresa">Cancelar</button>
+          <button type="button" id="btn-confirm-delete-empresa" class="btn btn-danger">Confirmar Exclusão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. Assistente Virtual Flutuante (Chatbot)
+       ===================================================================== -->
+  <button type="button" id="chatbot-fab" class="chatbot-fab" aria-label="Abrir Assistente Virtual">
+    💬 Assistente Virtual
+  </button>
+
+  <section id="chatbot-window" class="chatbot-window hidden" aria-label="Assistente Virtual HalfWay">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <span aria-hidden="true" style="font-size: 1.15rem;">🤖</span>
+        <div>
+          <div class="chatbot-header-title">Assistente HalfWay</div>
+          <div class="chatbot-header-sub">Python · MySQL pi_vagas</div>
+        </div>
+      </div>
+      <button type="button" id="chatbot-close" class="chatbot-close" aria-label="Fechar assistente">✕</button>
+    </div>
+
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div id="chatbot-quick" class="chatbot-quick"></div>
+
+    <form id="chatbot-form" class="chatbot-form">
+      <input
+        type="text"
+        id="chatbot-input"
+        class="chatbot-input"
+        placeholder="Digite sua mensagem..."
+        autocomplete="off"
+      />
+      <button type="submit" id="chatbot-send" class="chatbot-send" disabled aria-label="Enviar mensagem">
+        ➤
+      </button>
+    </form>
+  </section>
+
+  <!-- =====================================================================
+       6. Notificações (Toasts)
+       ===================================================================== -->
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+  <!-- Scripts em JavaScript puro (sem build, sem bundler) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/demo.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/chatbot.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

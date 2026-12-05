@@ -1,0 +1,489 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5efe6;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background: #fffdf9;
+    border-radius: 10px;
+    border-top: 5px solid #1b4965;
+    box-shadow: 0 6px 18px rgba(27, 73, 101, 0.12);
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.card-wide {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+h1, h2, h3 {
+    color: #1b4965;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #5c6b73;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1b4965;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 1px solid #d6cbb8;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #e86f2c;
+    box-shadow: 0 0 0 3px rgba(232, 111, 44, 0.2);
+}
+
+select {
+    accent-color: #e86f2c;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.99);
+}
+
+.btn-primary {
+    background-color: #e86f2c;
+    color: #ffffff;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #cf5b1b;
+}
+
+.btn-secondary {
+    background-color: #1b4965;
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #13354a;
+}
+
+.btn-warning {
+    background-color: #f28f3b;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-warning:hover {
+    background-color: #d97724;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-danger:hover {
+    background-color: #962d22;
+}
+
+.navbar {
+    background-color: #1b4965;
+    color: #f5efe6;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e86f2c;
+}
+
+.navbar a {
+    color: #f5efe6;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.navbar a:hover {
+    background-color: #e86f2c;
+    color: #ffffff;
+}
+
+a {
+    color: #e86f2c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border: 1px solid #f8b4b4;
+}
+
+.alert-success {
+    background-color: #e6f4ea;
+    color: #1e4620;
+    border: 1px solid #a8dab5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8dfd1;
+}
+
+th {
+    background-color: #1b4965;
+    color: #f5efe6;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #faf6f0;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 15px;
+}
+/* === CHATBOT ASSISTENTE DE CADASTRO === */
+.chat-toggle-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #e86f2c;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(27, 73, 101, 0.25);
+    z-index: 1000;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.chat-toggle-btn:hover {
+    background-color: #cf5b1b;
+    transform: translateY(-2px);
+}
+
+.chat-widget {
+    position: fixed;
+    bottom: 85px;
+    right: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    background-color: #fffdf9;
+    border: 2px solid #1b4965;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(27, 73, 101, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.chat-widget.hidden {
+    display: none;
+}
+
+.chat-header {
+    background-color: #1b4965;
+    color: #f5efe6;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e86f2c;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: #f5efe6;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.chat-messages {
+    padding: 14px;
+    height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #f5efe6;
+}
+
+.msg {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    max-width: 85%;
+    white-space: pre-line;
+}
+
+.msg-bot {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #d6cbb8;
+    align-self: flex-start;
+}
+
+.msg-user {
+    background-color: #1b4965;
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+.chat-quick-replies {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: #fffdf9;
+    border-top: 1px solid #e8dfd1;
+    overflow-x: auto;
+}
+
+.chip-btn {
+    background-color: #f5efe6;
+    color: #1b4965;
+    border: 1px solid #1b4965;
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.chip-btn:hover {
+    background-color: #e86f2c;
+    color: #ffffff;
+    border-color: #e86f2c;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    background-color: #fffdf9;
+    border-top: 1px solid #d6cbb8;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+
+.chat-input-area button {
+    background-color: #e86f2c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chat-input-area button:hover {
+    background-color: #cf5b1b;
+}
+/* === Correção de alinhamento dos cards e tabela de vagas === */
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 28px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.container .card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tabela-vagas {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+#tabela-vagas th,
+#tabela-vagas td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+#tabela-vagas td:nth-child(2) {
+    white-space: normal;
+}
+
+#tabela-vagas .actions-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#tabela-vagas .actions-row .btn {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    width: auto;
+}
+/* === FORÇA ALINHAMENTO PERFEITO DOS CARDS E TABELA === */
+.container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1040px !important;
+    margin: 28px auto !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+}
+
+.container > .card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 24px !important;
+    box-sizing: border-box !important;
+}
+
+.table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+#tabela-vagas {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+#tabela-vagas th,
+#tabela-vagas td {
+    padding: 10px 12px !important;
+    vertical-align: middle !important;
+}
+
+#tabela-vagas .actions-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+}
+
+#tabela-vagas .actions-row .btn {
+    width: auto !important;
+    padding: 6px 12px !important;
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+}
+/* === ESPAÇAMENTO LIVRE À DIREITA PARA O ASSISTENTE VIRTUAL === */
+@media (min-width: 1280px) {
+    .container {
+        margin-left: 60px !important;
+        margin-right: auto !important;
+    }
+}
+/* === CENTRALIZA O CONTAINER NOVAMENTE === */
+@media (min-width: 1280px) {
+    .container {
+        margin: 28px auto !important;
+    }
+}
